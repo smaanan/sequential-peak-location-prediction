@@ -1,0 +1,7 @@
+"country","case","T_current","tau","k","hat_l_current","T_entry","T_exit","width","n_cover_incl","n_admissible"
+"China","after_far",32,0.5,2,17,15,24,9,5,7
+"China","after_near",25,0.5,2,17,15,22,7,3,5
+"France","after_far",88,0.95,3,79,78,85,7,6,9
+"France","after_near",81,0.25,2,79,72,79,7,1,3
+"Germany","after_far",71,0.5,3,64,61,65,4,6,9
+"Germany","after_near",64,0.5,1,61,61,62,1,6,9

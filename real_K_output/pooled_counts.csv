@@ -1,0 +1,10 @@
+"country","case","T_current","n_admissible","n_cover_incl","n_cover_strict"
+"China","before",19,6,0,0
+"China","after_near",25,5,3,1
+"China","after_far",32,7,5,3
+"France","before",75,0,0,0
+"France","after_near",81,3,1,1
+"France","after_far",88,9,6,5
+"Germany","before",58,7,0,0
+"Germany","after_near",64,9,6,2
+"Germany","after_far",71,9,6,4

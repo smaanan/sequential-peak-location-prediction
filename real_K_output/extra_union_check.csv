@@ -1,0 +1,13 @@
+"country","tau","prop_covered","mean_width","first_T_covering"
+"China",0.25,1,24.5,22
+"China",0.5,1,24.5,22
+"China",0.75,1,22.5,22
+"China",0.95,1,22.5,22
+"France",0.25,1,33.5,78
+"France",0.5,1,33.5,78
+"France",0.75,1,31.5,78
+"France",0.95,1,30.5,78
+"Germany",0.25,1,28,61
+"Germany",0.5,1,28,61
+"Germany",0.75,1,28,61
+"Germany",0.95,1,28,61
