@@ -72,14 +72,25 @@ Gaussian-shaped signal with amplitude \(A>0\), peak location \(L\), and spread
 parameters from the observations available up to time \(T\) and, in particular,
 to predict the peak location \(L\) before it is fully observed.
 
-Our first contribution is to extend the least-absolute-deviation criterion used
-in the symmetric case to a general quantile regression criterion indexed by
-\(\tau\in(0,1)\). As shown in Section~\ref{section:quantile_amplitude}, for
-fixed location and spread, the amplitude minimizing this criterion is a
-weighted \(\tau\)-quantile of a transformed version of the observations. The
-weighted-median estimator is recovered as the special case \(\tau=1/2\). We also
-examine the behavior of the quantile-based objective in the noise-free setting
-in Section~\ref{sec:noise-free}.
+{\color{blue}
+Our first contribution is to extend the least-absolute-deviation criterion of
+\citet{Der25}, used there in the symmetric case, to a general quantile
+regression criterion indexed by \(\tau\in(0,1)\). As shown in
+Section~\ref{section:quantile_amplitude}, for fixed location and spread, the
+amplitude minimizing this criterion is a weighted \(\tau\)-quantile of a
+transformed version of the observations. The weighted-median estimator of
+\citet{Der25} is recovered as the special case \(\tau=1/2\). We also examine
+the behavior of the quantile-based objective in the noise-free setting in
+Section~\ref{sec:noise-free}.}
+
+%Our first contribution is to extend the least-absolute-deviation criterion used
+%in the symmetric case to a general quantile regression criterion indexed by
+%\(\tau\in(0,1)\). As shown in Section~\ref{section:quantile_amplitude}, for
+%fixed location and spread, the amplitude minimizing this criterion is a
+%weighted \(\tau\)-quantile of a transformed version of the observations. The
+%weighted-median estimator is recovered as the special case \(\tau=1/2\). We also
+%examine the behavior of the quantile-based objective in the noise-free setting
+%in Section~\ref{sec:noise-free}.
 
 Our second contribution concerns the noise model and the sequential behavior of
 the estimator. It is well known that the check loss $\rho_\tau$ is, up to
@@ -107,6 +118,28 @@ threshold-based entry and exit times and to the stabilization time of
 Section~\ref{sec:parameter_estimation_paths}. We then introduce an operational
 rule for selecting a candidate interval based on whether it contains the current
 point estimate.
+%Our fourth contribution is the evaluation of the procedure. Monte Carlo
+%simulations assess the stabilization time and the empirical interval-selection
+%rates and coverage probabilities. The true peak location is used only
+%retrospectively to evaluate the selected intervals; the construction itself does
+%not guarantee a prescribed coverage level. Finally, we illustrate the
+%methodology using daily COVID-19 case counts during the first wave of the
+%pandemic in China~\citep{Bar20}, France, and Germany.
+%The real-world application in Section~\ref{sec:covid-real-data} examines the
+%estimated peak trajectories, the behavior of the proposed entry--exit
+%construction across several quantile levels, and its comparison with
+%threshold-based entry and exit times using fixed tolerance thresholds.
+%\paragraph{Relation to previous work.}
+%\citet{Der25} model the peak as a Gaussian-shaped signal with Laplace noise,
+%estimate it by least absolute deviations through a weighted median, and define
+%entry and exit times from fixed-length windows with user-chosen tolerances,
+%illustrated on COVID-19 cases in China, France and Germany. We use the same
+%model class and countries but extend the estimator to a general quantile level,
+%recovering their estimator at the median; construct entry--exit intervals from
+%the oscillations of the estimated path without user-chosen tolerances; and
+%evaluate their selection rate and coverage by Monte Carlo experiments. Their
+%multiplicative-noise model and confidence intervals for the median of the log
+%counts are not considered here.
 
 Our fourth contribution is the evaluation of the procedure. Monte Carlo
 simulations assess the stabilization time and the empirical interval-selection
@@ -118,19 +151,28 @@ pandemic in China~\citep{Bar20}, France, and Germany.
 The real-world application in Section~\ref{sec:covid-real-data} examines the
 estimated peak trajectories, the behavior of the proposed entry--exit
 construction across several quantile levels, and its comparison with
-threshold-based entry and exit times using fixed tolerance thresholds.
+threshold-based entry and exit times using fixed tolerance thresholds. We also
+compare the sequential point estimates and the interval-like bands with those of
+the Gaussian-fit method of \citet{Bar20}.
 
 \paragraph{Relation to previous work.}
-\citet{Der25} model the peak as a Gaussian-shaped signal with Laplace noise,
-estimate it by least absolute deviations through a weighted median, and define
-entry and exit times from fixed-length windows with user-chosen tolerances,
-illustrated on COVID-19 cases in China, France and Germany. We use the same
-model class and countries but extend the estimator to a general quantile level,
-recovering their estimator at the median; construct entry--exit intervals from
-the oscillations of the estimated path without user-chosen tolerances; and
-evaluate their selection rate and coverage by Monte Carlo experiments. Their
-multiplicative-noise model and confidence intervals for the median of the log
-counts are not considered here.
+\citet{Der25} model the peak as a Gaussian-shaped signal with Laplace noise and
+estimate it by least absolute deviations through a weighted median. They show
+that the estimated peak location is recovered exactly from a small number of
+observations when the signal-to-noise ratio (SNR) is high, but not when it is
+moderate or low. To handle that case they introduce an entry time, the first
+horizon from which the oscillations of the sequential peak-location estimates
+stay below a fixed tolerance $\varepsilon$, and an exit time, the first later
+horizon from which they stay below a smaller tolerance $\varepsilon'$; there, the
+oscillation is measured over fixed-length windows and the tolerances are chosen
+by the user. The present paper makes the choice of the two tolerances explicit:
+the candidate entry--exit intervals are read from the oscillations of the
+estimated path (Section~\ref{sec:entry-exit}), and Proposition~\ref{prop:ladder}
+shows how they relate to threshold-based times. We also extend the estimator from
+the median to a general quantile level, evaluate the procedure by Monte Carlo
+experiments, and compare it with the Gaussian-fit method of \citet{Bar20} on the
+same COVID-19 series. The multiplicative-noise model and the confidence
+intervals for the median of the log counts in \citet{Der25} are not considered here.
 
 The remainder of the paper is organized as follows.
 Section~\ref{section:quantile_amplitude} introduces the Gaussian peak model and
