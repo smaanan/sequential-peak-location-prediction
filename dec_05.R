@@ -373,77 +373,18 @@ write.csv(int_sum, "compare_bar20_intervals.csv", row.names = FALSE)
 # 6. FIGURE
 ############################################################
 
-# cols <- c("Bar20 (SA)" = "red3", "Ours tau=0.50" = "black",
-#           "Ours tau=0.25" = "grey60", "Ours tau=0.75" = "grey60",
-#           "Ours tau=0.95" = "grey80", "Naive (argmax so far)" = "darkgreen")
-# 
-# pdf("fig_compare_bar20.pdf", width = 12, height = 7.5)
-# par(mfrow = c(2, 3), mar = c(4, 4.5, 3, 1))
-# 
-# for (cn in countries) {
-#   d  <- est %>% filter(country == cn)
-#   tg <- targets %>% filter(country == cn)
-#   Tr <- range(d$T)
-#   plot(NA, xlim = Tr, ylim = c(1, 1.3 * tg$h), xlab = "T",
-#        ylab = "estimated peak day", main = cn)
-#   abline(h = tg$L,  lty = 2, lwd = 1.5)
-#   abline(h = tg$L7, lty = 3, lwd = 1.5, col = "blue")
-#   abline(v = tg$L,  lty = 2, col = "grey70")
-#   for (m in names(cols)) {
-#     dm <- d %>% filter(method == m) %>% arrange(T)
-#     lines(dm$T, dm$est, col = cols[[m]],
-#           lwd = ifelse(m %in% c("Bar20 (SA)", "Ours tau=0.50"), 2, 1))
-#   }
-#   if (cn == countries[1])
-#     legend("topleft", bty = "n", cex = 0.7,
-#            legend = c(names(cols), "L (max count)", "L7 (max 7-day median)"),
-#            col = c(cols, "black", "blue"),
-#            lty = c(rep(1, length(cols)), 2, 3))
-# }
-# 
-# for (cn in countries) {
-#   d  <- est %>% filter(country == cn,
-#                        method %in% c("Bar20 (SA)", "Ours tau=0.50"))
-#   Tr <- range(d$T)
-#   plot(NA, xlim = Tr, ylim = c(0, max(abs(d$err_L), abs(d$err_L7)) * 1.05),
-#        xlab = "T", ylab = "absolute error", main = paste(cn, "- error"))
-#   abline(v = unique(d$L), lty = 2, col = "grey70")
-#   for (m in c("Bar20 (SA)", "Ours tau=0.50")) {
-#     dm <- d %>% filter(method == m) %>% arrange(T)
-#     lines(dm$T, abs(dm$err_L),  col = cols[[m]], lwd = 2)
-#     lines(dm$T, abs(dm$err_L7), col = cols[[m]], lwd = 1, lty = 3)
-#   }
-#   if (cn == countries[1])
-#     legend("topright", bty = "n", cex = 0.7,
-#            legend = c("against L", "against L7"), lty = c(1, 3), lwd = c(2, 1))
-# }
-# dev.off()
-# 
-# cat("\nSaved: covid_series_daily.csv, compare_bar20_estimates.csv,",
-#     "compare_bar20_errors.csv, compare_bar20_intervals.csv,",
-#     "fig_compare_bar20.pdf\n")
-
-# First row: estimates
 cols <- c("Bar20 (SA)" = "red3", "Ours tau=0.50" = "black",
           "Ours tau=0.25" = "grey60", "Ours tau=0.75" = "grey60",
           "Ours tau=0.95" = "grey80", "Naive (argmax so far)" = "darkgreen")
 
-png("fig_compare_bar20.png", width = 12, height = 7.5,
-    units = "in", res = 300)
+pdf("fig_compare_bar20.pdf", width = 12, height = 7.5)
 par(mfrow = c(2, 3), mar = c(4, 4.5, 3, 1))
 
 for (cn in countries) {
   d  <- est %>% filter(country == cn)
   tg <- targets %>% filter(country == cn)
   Tr <- range(d$T)
-  
-  # Include every method's estimates and both reference lines in the range.
-  yvals <- c(d$est, tg$L, tg$L7)
-  yrange <- range(yvals, finite = TRUE)
-  pad <- max(1, diff(yrange) * 0.05)
-  ylim <- c(min(1, yrange[1] - pad), yrange[2] + pad)
-  
-  plot(NA, xlim = Tr, ylim = ylim, xlab = "T",
+  plot(NA, xlim = Tr, ylim = c(1, 1.3 * tg$h), xlab = "T",
        ylab = "estimated peak day", main = cn)
   abline(h = tg$L,  lty = 2, lwd = 1.5)
   abline(h = tg$L7, lty = 3, lwd = 1.5, col = "blue")
@@ -454,13 +395,12 @@ for (cn in countries) {
           lwd = ifelse(m %in% c("Bar20 (SA)", "Ours tau=0.50"), 2, 1))
   }
   if (cn == countries[1])
-    legend("topleft", bty = "o", cex = 0.7, bg = "white",
+    legend("topleft", bty = "n", cex = 0.7,
            legend = c(names(cols), "L (max count)", "L7 (max 7-day median)"),
            col = c(cols, "black", "blue"),
            lty = c(rep(1, length(cols)), 2, 3))
 }
 
-# Second row: errors (unchanged)
 for (cn in countries) {
   d  <- est %>% filter(country == cn,
                        method %in% c("Bar20 (SA)", "Ours tau=0.50"))
@@ -474,11 +414,11 @@ for (cn in countries) {
     lines(dm$T, abs(dm$err_L7), col = cols[[m]], lwd = 1, lty = 3)
   }
   if (cn == countries[1])
-    legend("topright", bty = "o", cex = 0.7, bg = "white",
+    legend("topright", bty = "n", cex = 0.7,
            legend = c("against L", "against L7"), lty = c(1, 3), lwd = c(2, 1))
 }
 dev.off()
 
 cat("\nSaved: covid_series_daily.csv, compare_bar20_estimates.csv,",
     "compare_bar20_errors.csv, compare_bar20_intervals.csv,",
-    "fig_compare_bar20.png\n")
+    "fig_compare_bar20.pdf\n")

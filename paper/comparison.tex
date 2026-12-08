@@ -1,0 +1,213 @@
+\subsection{Comparison with an existing Gaussian peak-date method}
+\label{subsec:comparison}
+
+We compare our sequential peak-location estimates and operational windows
+with the Gaussian-fit approach of \citet{Bar20}. The comparison is conducted
+on the same three daily incidence series, using the same observation
+horizons and the same reference peak days as in the preceding analysis.
+Throughout, $L$ denotes the day of the maximum observed count, while $L_7$
+denotes the day of the maximum of the 7-day running median. The latter
+provides a less sensitive reference to isolated reporting fluctuations.
+
+\paragraph{The Gaussian-fit method.}
+\citet{Bar20} estimate the peak date by fitting a Gaussian function
+\[
+a\exp\left\{-\frac{(x-\mu)^2}{2\sigma^2}\right\}
+\]
+to the daily number of new cases, minimizing the mean absolute error
+using a simulated-annealing procedure. The estimated peak date is the
+location parameter $\mu$. Their fitting criterion corresponds to the
+absolute-error criterion considered in
+Section~\ref{section:quantile_amplitude} at $\tau=1/2$.
+Since their implementation is not available, we re-implemented the
+procedure using multiple initializations, simulated annealing, and a
+subsequent local refinement. We also followed their convention of
+counting days from the first reported case.
+
+We checked the implementation against the results reported in
+\citet{Bar20}. For China, after removing the reporting jump of
+13~February, our implementation estimates a peak on 8~February, with
+$\sigma=8.3$, compared with the reported peak date of 8--9~February and
+$\sigma=7.9$. Using observations up to 4~April, it estimates the German
+peak on 2~April, as reported by the authors, and the French peak on
+8~April, compared with their reported date of 5~April. The discrepancy
+for France may reflect differences between the data releases used in
+the two analyses. These results provide a reasonable, although not
+exact, reproduction of the published estimates.
+
+An important distinction between the two procedures concerns the
+admissible range of the peak-location estimate. The Gaussian fit of
+\citet{Bar20} does not impose an upper bound corresponding to the
+current observation horizon, and can therefore place the estimated
+peak beyond the observations available at a given horizon. In contrast,
+our sequential estimator is constrained to take values in
+$\{1,\ldots,T\}$. Consequently, the two methods do not have identical
+forecasting capabilities before the peak: the Gaussian fit can
+extrapolate the peak date beyond the observed period, whereas our
+estimator localizes the peak within the observations available at time
+$T$. This distinction is relevant when interpreting their respective
+errors before the observed peak.
+At the final observation horizon, however, the estimated peak dates
+are very close: 17 and 17.5 for China, 80 and 80.2 for France, and
+66 and 66.5 for Germany, for our estimator at $\tau=0.5$ and the
+Gaussian fit, respectively. The comparison therefore focuses primarily
+on the evolution of the estimates across observation horizons and on
+the associated interval-like constructions.
+
+\paragraph{Comparison of point estimates.}
+Table~\ref{tab:bar20_point} and Figure~\ref{fig:compare_bar20} report
+the mean absolute errors (MAEs) against the observed peak day $L$,
+separately for horizons before the peak ($T<L$) and horizons at or
+after the peak ($T\geq L$). We also report the errors against $L_7$,
+which provides an alternative reference less affected by isolated
+reporting fluctuations. The phase classification in the table is
+always based on $L$.
+
+Before the observed peak, our estimator at $\tau=0.5$ has a lower MAE
+than the Gaussian fit in France (9.96 against 12.90 days) and Germany
+(12.10 against 18.45 days). In China, the two methods have comparable
+errors (9.33 and 8.79 days, respectively). The differences should,
+however, be interpreted in light of the different constraints on the
+estimated peak date: at five early horizons in each of France and
+Germany, the unconstrained Gaussian fit places its estimated peak
+beyond the current search horizon, reaching as far as day 126, whereas
+our estimator necessarily returns a location within the observed
+period. Thus, these results describe the behavior of the two procedures
+under their respective specifications rather than a comparison under
+identical forecasting constraints.
+
+After the observed peak, the MAEs are nearly identical across the two
+methods: 5.07 against 4.94 days in China, 4.33 against 4.29 days in
+France, and 3.47 against 3.52 days in Germany. The baseline given by
+the largest count observed so far is also informative before the peak,
+with an MAE of 13.33 days in Germany, for example. Finally, no
+quantile level uniformly dominates the others: $\tau=0.95$ performs
+best after the peak in Germany, with an MAE of 1.93 days, but has the
+largest pre-peak error in China, at 10.56 days. The choice
+$\tau=0.5$ therefore provides a reasonable overall reference for the
+comparison.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Mean absolute error (days) of the estimated peak day against
+		the observed peak day $L$ and the peak of the 7-day running median
+		$L_7$, before ($T<L$) and after ($T\geq L$) the observed peak.
+		The phase classification is based on $L$; $n$ denotes the number
+		of observation horizons. The baseline ``largest count so far''
+		is exact after the peak by construction and is therefore reported
+		only before the peak.}
+	\label{tab:bar20_point}
+	\begin{tabular}{llcccccc}
+		\toprule
+		& & & \multicolumn{2}{c}{Gaussian fit} &
+		\multicolumn{2}{c}{Proposed estimator} &
+		Largest count so far \\
+		\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+		Country & Phase & $n$ & $L$ & $L_7$ & $L$ & $L_7$ & $L$ \\
+		\midrule
+		China   & $T<L$    & 18 & 8.79  & 3.65  & 9.33  & 4.11  & 11.22 \\
+		& $T\geq L$ & 14 & 4.94  & 3.06  & 5.07  & 2.93  & -- \\
+		\midrule
+		France  & $T<L$    & 28 & 12.90 & 12.90 & 9.96  & 9.96  & 15.18 \\
+		& $T\geq L$ & 12 & 4.29  & 4.29  & 4.33  & 4.33  & -- \\
+		\midrule
+		Germany & $T<L$    & 21 & 18.45 & 18.08 & 12.10 & 11.38 & 13.33 \\
+		& $T\geq L$ & 15 & 3.52  & 2.36  & 3.47  & 2.20  & -- \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{fig_compare_bar20.pdf}
+	\caption{Comparison of the sequential peak-date estimates. Top:
+		estimated peak day as a function of the observation horizon $T$
+		for the Gaussian fit, the proposed estimator at the four quantile
+		levels, and the baseline ``largest count so far''. The dashed and
+		dotted horizontal lines indicate $L$ and $L_7$, respectively.
+		Bottom: absolute errors of the Gaussian fit and the proposed
+		estimator at $\tau=0.5$, computed against $L$ (solid lines) and
+		$L_7$ (dotted lines).}
+	\label{fig:compare_bar20}
+\end{figure}
+
+\paragraph{Comparison of interval-like constructions.}
+The Gaussian-fit approach does not provide a formally calibrated
+prediction interval for the peak date. Following the variability
+display in \citet{Bar20}, we construct a band from the mean and
+standard deviation of the last five successive peak-date estimates.
+This band describes the dispersion of recent estimates, rather than
+a confidence or prediction interval with a specified coverage
+probability. We compare it with our operational windows, obtained
+using the selection rule $\hat k(T)=\min\mathcal K(T)$ at
+$\tau=0.5$. These windows are likewise not calibrated to a nominal
+coverage level.
+
+Table~\ref{tab:bar20_int} reports empirical coverage and mean width
+after the observed peak, on the horizons for which our operational
+window is available. The Gaussian-fit band contains $L$ at none of
+the considered horizons in China and France, and at 50\% of the
+horizons in Germany. By comparison, our operational windows contain
+$L$ in 93\%, 86\%, and 64\% of the available horizons in China,
+France, and Germany, respectively. This higher empirical coverage
+comes with wider windows in China and France, whereas in Germany our
+windows are narrower on average than the Gaussian-fit band.
+
+The comparison against $L_7$ gives a more mixed picture. In China,
+neither construction frequently contains the smoothed reference peak:
+the empirical coverage is approximately 7\% for our windows and zero
+for the Gaussian-fit band. In France, where $L=L_7$, the results are
+unchanged. In Germany, the Gaussian-fit band covers $L_7$ at about
+79\% of the considered horizons, compared with approximately 71\%
+for our windows. Thus, the relative performance depends on the
+reference peak used.
+
+Before the observed peak, our operational windows are available at
+only 7 of the 18 horizons in China, 1 of the 28 horizons in France,
+and 4 of the 21 horizons in Germany. None of these windows contains
+$L$. This is consistent with the construction studied in
+Section~\ref{subsec:entry-exit-simulation}: an operational window is
+selected only after the sequential estimate has passed the peak.
+Accordingly, the proposed windows are intended to characterize the
+peak region once sufficient observations have been collected, rather
+than to provide an early-warning interval for a peak that has not yet
+occurred.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Empirical coverage and mean width (in days) of the
+		Gaussian-fit band and the proposed operational window at horizons
+		$T\geq L$ for which the proposed window exists. The Gaussian-fit
+		band is based on the mean $\pm$ one standard deviation of the last
+		five successive peak-date estimates. Neither construction claims
+		a nominal coverage level.}
+	\label{tab:bar20_int}
+	\begin{tabular}{lcccccc}
+		\toprule
+		& \multicolumn{3}{c}{Gaussian-fit band} &
+		\multicolumn{3}{c}{Proposed window} \\
+		\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+		Country & $n$ & Coverage & Width &
+		$n$ & Coverage & Width \\
+		\midrule
+		China   & 14 & 0.00 & 0.69 & 14 & 0.93 & 8.00 \\
+		France  &  7 & 0.00 & 3.23 &  7 & 0.86 & 8.14 \\
+		Germany & 14 & 0.50 & 5.59 & 14 & 0.64 & 2.86 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Overall, the comparison shows that the proposed estimator has
+pre-peak point-estimation errors comparable to, or smaller than,
+those of the Gaussian fit, although the different constraints on the
+estimated peak location must be taken into account. After the peak,
+the two methods have very similar point-estimation accuracy. The
+operational windows exhibit higher empirical coverage of the observed
+peak than the Gaussian-fit dispersion band in China and France, while
+the results are more balanced in Germany. These findings are
+descriptive and should be interpreted with caution: they are based
+on three epidemic time series, the successive observation horizons
+are strongly overlapping, and neither interval-like construction is
+calibrated to a prescribed coverage probability.
