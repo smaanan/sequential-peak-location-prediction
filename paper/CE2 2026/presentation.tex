@@ -97,7 +97,7 @@
 
 \begin{frame}{The setup}
 	\begin{center}
-		\begin{tikzpicture}[scale=1.15]
+		\begin{tikzpicture}[scale=1.0]
 			
 			% Axes
 			\draw[->,thick] (0,0) -- (10.5,0) node[right] {Time};
@@ -178,7 +178,7 @@
 		\medskip
 		\item \textbf{Operational peak region.}
 		When $\hat l(T)$ does not stabilize, build entry--exit times from the
-		\emph{oscillations} of the trajectory alone — the true $L$ is never used.
+		\emph{oscillations} of the trajectory alone, the true $L$ is never used.
 	\end{enumerate}
 \end{frame}
 
@@ -288,24 +288,50 @@ the $\tau$-quantile fit also depends on $\tau$.
 \section{Stabilization of the sequential estimate}
 %================================================
 
+%\begin{frame}{Re-estimate as data arrive: the path $T\mapsto\hat l(T)$}
+%\justifying
+%\begin{columns}[T]
+%	\column{0.45\textwidth}
+%	\textbf{Stabilization time}
+%	\[
+%	T^{*}=\min\{T:\ \hat l(u)=\hat l(T)\ \ \forall u\in\{T,\dots,h\}\}
+%	\]
+%	with a plateau of at least $m=3$ horizons ($T^*=\infty$ otherwise).
+%	\begin{itemize}
+%		\item Does not use $L$.
+%		\item \alert{Retrospective}: defined on the whole path up to $h$, not a stopping time.
+%	\end{itemize}
+%	\small Simulation: $A=1$, $L=22$, $S=10$, $h=30$, $\tau=0.5$,
+%	$\mathrm{SNR}\in\{1000,100,1\}$, $M=200$.
+%	\column{0.53\textwidth}
+%	\includegraphics[width=\textwidth]{fig_tstar_examples.pdf}
+%\end{columns}
+%\end{frame}
+
 \begin{frame}{Re-estimate as data arrive: the path $T\mapsto\hat l(T)$}
-\justifying
-\begin{columns}[T]
-	\column{0.45\textwidth}
-	\textbf{Stabilization time}
-	\[
-	T^{*}=\min\{T:\ \hat l(u)=\hat l(T)\ \ \forall u\in\{T,\dots,h\}\}
-	\]
-	with a plateau of at least $m=3$ horizons ($T^*=\infty$ otherwise).
-	\begin{itemize}
-		\item Does not use $L$.
-		\item \alert{Retrospective}: defined on the whole path up to $h$, not a stopping time.
-	\end{itemize}
-	\small Simulation: $A=1$, $L=22$, $S=10$, $h=30$, $\tau=0.5$,
-	$\mathrm{SNR}\in\{1000,100,1\}$, $M=200$.
-	\column{0.53\textwidth}
-	\includegraphics[width=\textwidth]{fig_tstar_examples.pdf}
-\end{columns}
+	\justifying
+	\begin{columns}[T]
+		\column{0.44\textwidth}
+		\textbf{Stabilization time}
+		\[
+		\begin{aligned}
+			T^{*}=\min\{T:\ &\hat l(u)=\hat l(T)\\
+			&\forall u\in\{T,\dots,h\}\}.
+		\end{aligned}
+		\]
+		with a plateau of at least $m=3$ horizons
+		($T^*=\infty$ otherwise).
+		\begin{itemize}
+			\item Does not use $L$.
+			\item \alert{Retrospective}: defined on the whole path up to $h$,
+			not a stopping time.
+		\end{itemize}
+		\small Simulation: $A=1$, $L=22$, $S=10$, $h=30$, $\tau=0.5$,
+		$\mathrm{SNR}\in\{1000,100,1\}$, $M=200$.
+		
+		\column{0.52\textwidth}
+		\includegraphics[width=\textwidth]{fig_tstar_examples.pdf}
+	\end{columns}
 \end{frame}
 
 %================================================
@@ -439,7 +465,10 @@ $M=1000$ replicates, first-admissible rule, $L=22$, $h=30$.
 	\bottomrule
 \end{tabular}
 \vspace{0.1cm}
-\small Selecting an interval is easy; covering the peak at high noise is not.
+
+\par
+\small
+Selecting an interval is easy; covering the peak at high noise is not.
 \end{frame}
 
 %================================================
