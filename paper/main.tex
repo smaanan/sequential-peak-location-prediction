@@ -24,7 +24,8 @@
 \maketitle
 
 \begin{abstract}
-	Predicting a peak before it is fully observed matters in epidemiology, energy and finance. We estimate the height, timing and width of a noisy bell-shaped peak with a robust quantile-based method, updated as data arrive. In simulations, the estimated peak date settles on the true date by the peak at low noise, but settles at all in only a third of high-noise series. For noisy series we propose data-driven intervals for the peak date, built from how much successive estimates still move. Such intervals can contain the true date only once the peak is reached; in simulations they always do at low noise, but only 61--89\% do at high noise by the final horizon. For first-wave COVID-19 in China, France and Germany, intervals selected without knowing the peak contained it in 8 of 12 cases ten days later. Forecasters can judge when peak-date predictions are trustworthy.
+	Predicting a peak before it is fully observed matters in epidemiology, energy and finance. We estimate the height, timing and width of a noisy bell-shaped peak with a robust quantile-based method, updated as data arrive. In simulations, the estimated peak date settles on the true date by the peak at low noise, but settles at all in only a third of high-noise series. For noisy series we propose data-driven intervals for the peak date, built from how much successive estimates still move. {\color{blue}Such intervals can contain the true date only once the peak is reached; they always do at low noise, but only 61--89\% at high noise. For first-wave COVID-19 in China, France and Germany, they contained it in 8 of 12 cases ten days later. Against a published Gaussian fit, estimates were as accurate after the peak and more accurate before it in two of three countries. Forecasters can judge when peak-date predictions are trustworthy.}
+%	Such intervals can contain the true date only once the peak is reached; in simulations they always do at low noise, but only 61--89\% do at high noise by the final horizon. For first-wave COVID-19 in China, France and Germany, intervals selected without knowing the peak contained it in 8 of 12 cases ten days later. Forecasters can judge when peak-date predictions are trustworthy.
 \end{abstract}
 
 \noindent
@@ -105,21 +106,31 @@ only retrospectively for this evaluation, and the construction does not
 guarantee a prescribed coverage level.
 
 \paragraph{Comparison with an existing method.}
-We compare the method with the Gaussian-fit approach of \citet{Bar20}. They
-approximate the daily new cases of a country by a Gaussian function
-\(a\exp\{-(x-\mu)^2/(2\sigma^2)\}\), whose parameters are obtained by
-minimizing the mean absolute error with simulated annealing; the peak date is
-\(\mu\) and the end of the epidemic is placed at \(\mu+4\sigma\). From data up
-to 4 April 2020, they report predicted peak dates for eight countries (for
-example 5 April for France and 2 April for Germany) and display the variability
-of the predictions over successive daily fits. Their criterion is the case
-\(\tau=1/2\) of our quantile loss, without our constraints on the location and
-spread. On the same series for China, France, and Germany
-(Section~\ref{subsec:comparison}), the two estimators have similar accuracy
-after the peak, our estimator is more accurate before the peak in two of the
-three countries, and our selected windows contain the observed peak much more
-often than their variability band; none of these interval-like constructions
-claims a nominal coverage.
+We compare the method with the Gaussian-fit approach of \citet{Bar20}, who
+estimate the peak date by minimizing the mean absolute error of a Gaussian curve
+fitted to the daily cases; their criterion is the case \(\tau=1/2\) of our
+quantile loss, without our constraints. On the same series
+(Section~\ref{subsec:comparison}), the two estimators are similar after the
+peak, ours is more accurate before the peak in two of the three countries, and
+our selected windows contain the observed peak more often than their
+variability band.
+
+%\paragraph{Comparison with an existing method.}
+%We compare the method with the Gaussian-fit approach of \citet{Bar20}. They
+%approximate the daily new cases of a country by a Gaussian function
+%\(a\exp\{-(x-\mu)^2/(2\sigma^2)\}\), whose parameters are obtained by
+%minimizing the mean absolute error with simulated annealing; the peak date is
+%\(\mu\) and the end of the epidemic is placed at \(\mu+4\sigma\). From data up
+%to 4 April 2020, they report predicted peak dates for eight countries (for
+%example 5 April for France and 2 April for Germany) and display the variability
+%of the predictions over successive daily fits. Their criterion is the case
+%\(\tau=1/2\) of our quantile loss, without our constraints on the location and
+%spread. On the same series for China, France, and Germany
+%(Section~\ref{subsec:comparison}), the two estimators have similar accuracy
+%after the peak, our estimator is more accurate before the peak in two of the
+%three countries, and our selected windows contain the observed peak much more
+%often than their variability band; none of these interval-like constructions
+%claims a nominal coverage.
 
 \paragraph{Organization.}
 Section~\ref{section:quantile_amplitude} introduces the Gaussian peak model and
@@ -1640,9 +1651,9 @@ count, and $L_7$, the day of the maximum of the 7-day running median,
 which is less sensitive to isolated reporting fluctuations.
 
 \citet{Bar20} estimate the peak date by fitting a Gaussian function
-\[
+\(
 a\exp\left\{-\frac{(x-\mu)^2}{2\sigma^2}\right\}
-\]
+\)
 to daily cases, minimizing the mean absolute error using simulated
 annealing. Their criterion corresponds to the case $\tau=1/2$ of
 our quantile-loss criterion. Since their implementation is not
@@ -1832,6 +1843,20 @@ applied to real sequential estimation trajectories. The real-data
 results also show that the admissible candidate set may be empty at
 some horizons and that the operationally selected interval need not
 contain the retrospectively observed peak.
+
+{\color{blue}
+We also compared the estimator with the Gaussian-fit method of \citet{Bar20}
+on the same three series. Their criterion is the case \(\tau=1/2\) of our
+quantile loss, without our constraints on the location and spread, and the final
+estimates of the two methods are nearly identical. Before the observed peak,
+our estimator has a lower mean absolute error in France and Germany and a
+comparable one in China; after the peak, the two are equivalent. After the peak,
+the operational windows contain the observed peak in 93\%, 86\%, and 64\% of
+the available horizons in China, France, and Germany, against 0\%, 0\%, and
+50\% for the dispersion band of the Gaussian fit. These comparisons are
+descriptive and rest on three series, and, as noted above, the windows exist
+only once the estimate has passed the peak, so early warning rests on the point
+estimate.}
 
 Several limitations suggest directions for further research. The
 analysis is based on a Gaussian-shaped peak and a specified
