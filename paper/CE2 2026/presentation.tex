@@ -156,8 +156,14 @@
 
 %================================================
 
-\begin{frame}{Our approach: three ideas}
+\begin{frame}{Our approach: three contributions}
 	\justifying
+	
+	We extend the weighted-median approach of
+	Dermoune et al. (2026) through three developments.
+	
+	\vspace{0.15cm}
+	
 	\begin{enumerate}
 		\item \textbf{Quantile generalization of least-absolute deviations.}
 		Replace median regression ($\tau=\tfrac12$) by quantile regression
@@ -165,68 +171,33 @@
 		\[
 		\rho_\tau(u)=u\bigl(\tau-\mathbf 1_{\{u<0\}}\bigr).
 		\]
-		\smallskip
-		\textit{$\tau\to 1$: conservative peak; \ $\tau\to 0$: aggressive peak.}
+		\textit{$\tau\to 1$: conservative peak; \quad
+			$\tau\to 0$: aggressive peak.}
+		
 		\medskip
+		
 		\item \textbf{$\tau$-aligned asymmetric Laplace noise.}
 		Noise whose $\tau$-quantile is zero, so that
 		\[
-		-\log f_{\tau,b}(e)=\text{const}+\tfrac{1}{b}\,\rho_\tau(e).
+		-\log f_{\tau,b}(e)
+		=\text{const}+\tfrac{1}{b}\rho_\tau(e).
 		\]
-		\smallskip
-		\textit{Gives a likelihood interpretation and separates $\tau$ from SNR.}
+		\textit{Provides a likelihood interpretation and separates
+			$\tau$ from SNR.}
+		
 		\medskip
-		\item \textbf{Operational peak region.}
-		When $\hat l(T)$ does not stabilize, build entry--exit times from the
-		\emph{oscillations} of the trajectory alone, the true $L$ is never used.
-	\end{enumerate}
-\end{frame}
-
-%================================================
-
-\begin{frame}{Our contribution}
-	
-	We develop a quantile-based framework for early peak
-	prediction, extending the weighted-median approach of
-	Dermoune et al. (2026).
-	
-	\vspace{0.2cm}
-	
-	\begin{enumerate}
 		
-		\item \textbf{Quantile-based peak estimation}
-		
-		Replace the least-absolute-deviation criterion with
-		a general quantile regression criterion, allowing
-		different quantile levels $\tau\in(0,1)$.
-		
-		\vspace{0.2cm}
-		
-		\item \textbf{Probabilistic foundation}
-		
-		Introduce a $\tau$-aligned asymmetric Laplace noise
-		model, linking quantile estimation to maximum
-		likelihood and allowing the joint study of $\tau$
-		and the signal-to-noise ratio.
-		
-		\vspace{0.2cm}
-		
-		\item \textbf{Data-driven peak-region construction}
-		
-		Develop a two-stage procedure based on the oscillations
-		of the sequential peak-location estimates to identify
-		candidate entry and exit times, without using the
-		unknown true peak.
-		
+		\item \textbf{Operational peak-region construction.}
+		When $\hat l(T)$ does not stabilize, identify entry--exit
+		times from the \emph{oscillations} of the sequential estimates,
+		without using the unknown true peak.
 	\end{enumerate}
 	
-	\vspace{0.25cm}
-	
+	\vspace{0.1cm}
 	\begin{block}{Empirical assessment}
-		Monte Carlo simulations and an application to first-wave
-		COVID-19 incidence data in China, France, and Germany.
+		Monte Carlo simulations and first-wave COVID-19 incidence data
+		from China, France, and Germany.
 	\end{block}
-	
 \end{frame}
 
 % =====================================================================
