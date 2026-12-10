@@ -25,7 +25,6 @@
 
 \begin{abstract}
 	Predicting a peak before it is fully observed matters in epidemiology, energy and finance. We estimate the height, timing and width of a noisy bell-shaped peak with a robust quantile-based method, updated as data arrive. In simulations, the estimated peak date settles on the true date by the peak at low noise, but settles at all in only a third of high-noise series. For noisy series we propose data-driven intervals for the peak date, built from how much successive estimates still move. {\color{blue}Such intervals can contain the true date only once the peak is reached; they always do at low noise, but only 61--89\% at high noise. For first-wave COVID-19 in China, France and Germany, they contained it in 8 of 12 cases ten days later. Against a published Gaussian fit, estimates were as accurate after the peak and more accurate before it in two of three countries. Forecasters can judge when peak-date predictions are trustworthy.}
-%	Such intervals can contain the true date only once the peak is reached; in simulations they always do at low noise, but only 61--89\% do at high noise by the final horizon. For first-wave COVID-19 in China, France and Germany, intervals selected without knowing the peak contained it in 8 of 12 cases ten days later. Forecasters can judge when peak-date predictions are trustworthy.
 \end{abstract}
 
 \noindent
@@ -41,7 +40,6 @@ Asymmetric Laplace distribution; Signal-to-noise ratio; COVID-19.\\
 
 \clearpage
 
-{\color{blue}
 \section{Introduction}
 \label{section:1}
 
@@ -105,6 +103,7 @@ interval-selection rates and empirical coverage; the true peak location is used
 only retrospectively for this evaluation, and the construction does not
 guarantee a prescribed coverage level.
 
+{\color{blue}
 \paragraph{Comparison with an existing method.}
 We compare the method with the Gaussian-fit approach of \citet{Bar20}, who
 estimate the peak date by minimizing the mean absolute error of a Gaussian curve
@@ -113,24 +112,7 @@ quantile loss, without our constraints. On the same series
 (Section~\ref{subsec:comparison}), the two estimators are similar after the
 peak, ours is more accurate before the peak in two of the three countries, and
 our selected windows contain the observed peak more often than their
-variability band.
-
-%\paragraph{Comparison with an existing method.}
-%We compare the method with the Gaussian-fit approach of \citet{Bar20}. They
-%approximate the daily new cases of a country by a Gaussian function
-%\(a\exp\{-(x-\mu)^2/(2\sigma^2)\}\), whose parameters are obtained by
-%minimizing the mean absolute error with simulated annealing; the peak date is
-%\(\mu\) and the end of the epidemic is placed at \(\mu+4\sigma\). From data up
-%to 4 April 2020, they report predicted peak dates for eight countries (for
-%example 5 April for France and 2 April for Germany) and display the variability
-%of the predictions over successive daily fits. Their criterion is the case
-%\(\tau=1/2\) of our quantile loss, without our constraints on the location and
-%spread. On the same series for China, France, and Germany
-%(Section~\ref{subsec:comparison}), the two estimators have similar accuracy
-%after the peak, our estimator is more accurate before the peak in two of the
-%three countries, and our selected windows contain the observed peak much more
-%often than their variability band; none of these interval-like constructions
-%claims a nominal coverage.
+variability band.}
 
 \paragraph{Organization.}
 Section~\ref{section:quantile_amplitude} introduces the Gaussian peak model and
@@ -146,7 +128,7 @@ Section~\ref{sec:covid-real-data} presents the COVID-19 application, including
 the threshold-based entry and exit times (Section~\ref{subsec:real-entry-eps})
 and the comparison with \citet{Bar20} (Section~\ref{subsec:comparison}).
 Section~\ref{sec:conclusion} concludes, and Appendix~\ref{app:trajectories}
-reports the estimated peak-location paths.}
+reports the estimated peak-location paths.
 
 \section{Quantile-Based Estimation Methodology}
 \label{section:quantile_amplitude}
@@ -561,7 +543,7 @@ The stabilization time defined in Section~\ref{sec:parameter_estimation_paths} c
 
 The operational construction is based only on the sequential estimation trajectory
 \(
-T\longmapsto\hat{l}(T).
+T\mapsto\hat{l}(T).
 \)
 The true peak location \(L\) is not required to construct the candidate entry and exit times. In the simulation study, where \(L\) is known, it is used only for an ex post assessment of whether a candidate peak region contains the true peak.
 
@@ -589,7 +571,7 @@ Thus, \(\omega_l(t,T)\) measures the largest variation of the estimated peak loc
 \omega_l(T,T)=0.
 \)
 For a fixed observation horizon \(T\), the function
-$t\longmapsto\omega_l(t,T),$
+$t\mapsto\omega_l(t,T),$
 with
 $T_0\leq t\leq T,$
 is non-increasing. Indeed, if \(t_1<t_2\leq T\), then
@@ -606,7 +588,7 @@ The strict decreases of this sequence identify the times at which the oscillatio
 \label{subsec:strict-decrease-points}
 
 For a fixed observation horizon \(T\leq h\), consider the non-increasing sequence
-$t\longmapsto\omega_l(t,T),$
+$t\mapsto\omega_l(t,T),$
 with 
 $t\in\{T_0,\ldots,T\}.$
 We call an observation time \(t<T\) a \emph{strict-decrease point} of the retrospective oscillation if
@@ -634,7 +616,7 @@ Thus, for each current observation horizon \(T\), the strict-decrease points cha
 
 For each current observation horizon \(T\leq h\), the candidate exit times are defined from the strict-decrease points of the sequence
 \(
-t\longmapsto\omega_l(t,T).
+t\mapsto\omega_l(t,T).
 \)
 We set
 \(
@@ -680,7 +662,7 @@ T_{\mathrm{exit}}^{(k)}(T),T
 Thus, for each current observation horizon \(T\), the candidate exit times correspond to the successive strict decreases of the retrospective oscillation, while the associated levels \(\epsilon'_k(T)\) record the oscillation at those candidate exit times.
 This construction is based only on the sequential estimation trajectory available up to the current observation horizon \(T\) and does not require knowledge of the true peak location \(L\). Operationally, for each fixed \(T\), the candidate exit times are obtained by scanning the sequence
 \(
-t\longmapsto\omega_l(t,T)
+t\mapsto\omega_l(t,T)
 \)
 for its successive strict-decrease points. In numerical implementation, a small tolerance can be used when determining strict decreases.
 
@@ -1668,17 +1650,17 @@ $\sigma=7.9$); using data up to 4 April, it gives 2 April for Germany
 The French discrepancy may reflect differences between the data
 releases.
 
-An important difference between the methods is that the Gaussian fit
-can place its estimated peak beyond the current observation horizon,
-whereas our estimator is constrained to $\{1,\ldots,T\}$. In
-particular, at five early horizons in each of France and Germany,
-the Gaussian fit places the peak beyond the available observations,
-up to day 126. Thus, the pre-peak comparison should be interpreted
-in light of the different constraints on the estimated location.
-At the final horizon, the estimates are nevertheless very close:
-17 and 17.5 for China, 80 and 80.2 for France, and 66 and 66.5 for
-Germany, for our estimator at $\tau=0.5$ and the Gaussian fit,
-respectively.
+An important difference between the methods is that the Gaussian fit is not
+restricted to the observed range, whereas our estimator is constrained to the
+search range $\{1,\ldots,h\}$, where $h$ is the largest horizon analyzed. Our
+estimator may exceed the current horizon $T$, which it does at 11 of 32, 31 of
+40, and 17 of 36 horizons in China, France, and Germany, and it reaches the
+boundary $h$ at 1, 5, and 6 horizons. At five horizons in each of France and
+Germany, the Gaussian fit places the peak beyond $h$, up to day 126. Thus, the
+pre-peak comparison should be interpreted in light of the different constraints
+on the estimated location. At the final horizon, the estimates are nevertheless
+very close: 17 and 17.5 for China, 80 and 80.2 for France, and 66 and 66.5 for
+Germany, for our estimator at $\tau=0.5$ and the Gaussian fit, respectively.
 
 Table~\ref{tab:bar20_point} and Figure~\ref{fig:compare_bar20}
 summarize the point-estimation results. Before the observed peak,
@@ -1686,11 +1668,14 @@ our estimator at $\tau=0.5$ has a lower mean absolute error (MAE)
 than the Gaussian fit in France (9.96 against 12.90 days) and
 Germany (12.10 against 18.45 days), while the errors are comparable
 in China (9.33 against 8.79 days). After the peak, the two methods
-have nearly identical MAEs in all three countries. The results
-against $L_7$ are broadly similar, although the relative performance
-is mixed in China and Germany. The baseline given by the largest
-count observed so far is also competitive before the peak. No
-quantile level uniformly dominates the others, making $\tau=0.5$
+have nearly identical MAEs in all three countries. 
+The results against $L_7$ are broadly similar, although the relative performance
+is mixed in China (the Gaussian fit has the lower error before the peak and our
+estimator after it), whereas in Germany our estimator has the lower error in
+both phases. The baseline given by the largest count observed so far is close to
+the two methods before the peak in Germany (13.33 days, against 12.10 and
+18.45), but less accurate in China (11.22) and in France (15.18).
+No quantile level uniformly dominates the others, making $\tau=0.5$
 a reasonable reference for this comparison.
 
 \begin{table}[htbp]
@@ -1752,9 +1737,9 @@ available horizons in China, France, and Germany, respectively.
 They are wider in China and France, but narrower in Germany.
 Against $L_7$, the comparison is mixed: the Gaussian-fit band has
 higher coverage in Germany (79\% against 71\%), whereas our
-windows perform better in France (86\% against 0\%). In China,
-neither construction frequently contains $L_7$ (7\% and 0\%,
-respectively).
+windows perform better in France (86\% against 0\%). 
+In China, neither construction frequently contains $L_7$ (0\% for the
+Gaussian-fit band and 7\% for our windows).
 
 Before the observed peak, our operational windows exist at only
 7 of 18 horizons in China, 1 of 28 in France, and 4 of 21 in
