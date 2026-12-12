@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-	Predicting a peak before it is fully observed matters in epidemiology, energy and finance. We estimate the height, timing and width of a noisy bell-shaped peak with a robust quantile-based method, updated as data arrive. In simulations, the estimated peak date settles on the true date by the peak at low noise, but settles at all in only a third of high-noise series. For noisy series we propose data-driven intervals for the peak date, built from how much successive estimates still move. {\color{blue}Such intervals can contain the true date only once the peak is reached; they always do at low noise, but only 61--89\% at high noise. For first-wave COVID-19 in China, France and Germany, they contained it in 8 of 12 cases ten days later. Against a published Gaussian fit, estimates were as accurate after the peak and more accurate before it in two of three countries. Forecasters can judge when peak-date predictions are trustworthy.}
+	Predicting a peak before it is fully observed matters in epidemiology, energy and finance. We estimate the height, timing and width of a noisy bell-shaped peak with a robust quantile-based method, updated as data arrive. In simulations, the estimated peak date settles on the true date by the peak at low noise, but settles at all in only a third of high-noise series. For noisy series we propose data-driven intervals for the peak date, built from how much successive estimates still move. Such intervals can contain the true date only once the peak is reached; they always do at low noise, but only 61--89\% at high noise. For first-wave COVID-19 in China, France and Germany, they contained it in 8 of 12 cases ten days later. Against a published Gaussian fit, estimates were as accurate after the peak and more accurate before it in two of three countries. Forecasters can judge when peak-date predictions are trustworthy.
 \end{abstract}
 
 \noindent
@@ -103,7 +103,6 @@ interval-selection rates and empirical coverage; the true peak location is used
 only retrospectively for this evaluation, and the construction does not
 guarantee a prescribed coverage level.
 
-{\color{blue}
 \paragraph{Comparison with an existing method.}
 We compare the method with the Gaussian-fit approach of \citet{Bar20}, who
 estimate the peak date by minimizing the mean absolute error of a Gaussian curve
@@ -112,7 +111,7 @@ quantile loss, without our constraints. On the same series
 (Section~\ref{subsec:comparison}), the two estimators are similar after the
 peak, ours is more accurate before the peak in two of the three countries, and
 our selected windows contain the observed peak more often than their
-variability band.}
+variability band.
 
 \paragraph{Organization.}
 Section~\ref{section:quantile_amplitude} introduces the Gaussian peak model and
@@ -221,6 +220,85 @@ taking the smallest $l$.
 \subsection{Remark on Asymmetry and Robustness}
 
 This method generalizes the classic Least Absolute Deviations (LAD) estimator, recovered at \( \tau = 0.5 \). By adjusting \( \tau \), we introduce asymmetry into the estimation loss, enabling the model to better adapt to skewed noise distributions. This makes the approach especially valuable in early-warning systems and epidemic peak detection where overestimation and underestimation have asymmetric consequences.
+
+{\color{blue}
+\subsection{Identifiability and stability}
+\label{subsec:identifiability}
+
+Let $\theta=(A,L,S)^\top$, $g(t;\theta)=A\exp\{-(t-L)^2/S^2\}$ and
+$G_T(\theta)=(g(t;\theta))_{t=1}^{T}$, so that the observations are
+$I_T=G_T(\theta_0)+e_T$ with $e_T=(e(1),\dots,e(T))^\top$. Let
+$J_T(\theta)=\partial G_T(\theta)/\partial\theta^\top$ be the Jacobian,
+$\sigma_{\min}$ its smallest singular value, $c_\tau=\min(\tau,1-\tau)$, and
+\[
+Q_T(\theta)=\frac1T\sum_{t=1}^{T}\rho_\tau\bigl(I(t)-g(t;\theta)\bigr).
+\]
+
+\begin{proposition}\label{prop:identifiability}
+	Let $\Theta\subset(0,\infty)^3$ be compact and contain $\theta_0$, and let
+	$T\ge3$.
+	\begin{enumerate}
+		\item[(i)] The map $G_T$ is injective on $(0,\infty)^3$, even when $T<L_0$.
+		\item[(ii)] $J_T(\theta)$ has full column rank for every $\theta\in(0,\infty)^3$,
+		and $T\mapsto\sigma_{\min}(J_T(\theta))$ is non-decreasing.
+		\item[(iii)] Every global minimizer $\widehat\theta_T$ of $Q_T$ over $\Theta$
+		satisfies, whatever the noise,
+		\[
+		\|G_T(\widehat\theta_T)-G_T(\theta_0)\|_1\le\frac{\|e_T\|_1}{c_\tau}.
+		\]
+		\item[(iv)] There exists $\eta_T>0$, depending on $T$, $\theta_0$, $\Theta$ and
+		$\tau$, such that $\|e_T\|_1<\eta_T$ implies
+		\[
+		|\widehat L_T-L_0|\le\|\widehat\theta_T-\theta_0\|_2\le
+		\frac{2\,\|e_T\|_1}{c_\tau\,\sigma_{\min}\bigl(J_T(\theta_0)\bigr)} .
+		\]
+	\end{enumerate}
+\end{proposition}
+
+The proof is given in Appendix~\ref{app:identifiability}. Item~(i) states
+that the three parameters are structurally identifiable from any three
+observation times, including before the peak, which formalizes the noise-free
+result above. Items~(iii) and~(iv) show that, with noise, the accuracy is
+governed by the conditioning of the Jacobian: $\sigma_{\min}(J_T(\theta_0))$
+is exponentially small when the observations are far from the peak, where the
+signal is almost flat, and it increases with $T$ by item~(ii). Structural
+identifiability therefore does not imply practical identifiability at early
+horizons. The bound is conservative and not a consistency result: $\eta_T$ is
+neither explicit nor uniform in $T$, $\|e_T\|_1$ grows linearly with $T$ while
+$\sigma_{\min}(J_T(\theta_0))$ converges, since the observations after the
+peak add little information on the parameters, and $\sigma_{\min}$ depends on
+the units of the parametrization. If the minimization is carried out over a
+finite grid containing $\theta_0$, items~(iii) and~(iv) hold unchanged.
+
+\paragraph{Numerical illustration.}
+Figure~\ref{fig:identifiability} shows $\sigma_{\min}(J_T(\theta_0))$, the
+peak-location error and the bound of item~(iv) for the sequential estimator at
+$\tau=1/2$ with $A_0=10$, $L_0=30$, $S_0=8$, Laplace noise of scale $0.5$ and
+$100$ replications. The smallest singular value is of order $10^{-9}$ at
+$T=3$, $4\times10^{-3}$ at $T=20$, $0.50$ at $T=L_0$, and it saturates at
+$2.14$ for $T\ge50$. The median peak-location error follows the same pattern:
+it is limited only by the search grid for $T\le15$ ($15$ days at $T=3$ and
+$9.5$ at $T=10$), falls to $5.5$ at $T=18$ and to $3$ at $T=25$, and reaches
+$0.5$ at $T=L_0$ and $0$ from $T=33$. The parameters are thus structurally
+identifiable from $T=3$ but practically identifiable only when the
+observations approach the peak. The inequality of item~(iv) was never violated
+over the $5{,}800$ replication--horizon pairs, but it is loose: at $T=30$ its
+median is $125$ against a median parameter error of $0.79$, and it increases
+with $T$ beyond $T\approx40$ although the error does not, because $\|e_T\|_1$
+grows with $T$.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{sequential_quantile_illustration.eps}
+	\caption{Identifiability and stability of the sequential quantile estimator
+		($\tau=1/2$, $A_0=10$, $L_0=30$, $S_0=8$, Laplace noise of scale $0.5$,
+		$100$ replications). (a) $\sigma_{\min}(J_T(\theta_0))$. (b) Absolute
+		peak-location error: median (solid), mean (dashed) and $10\%$--$90\%$
+		band. (c) Median Euclidean parameter error (solid) and median value of
+		the bound of Proposition~\ref{prop:identifiability}(iv) (dashed), on a
+		logarithmic scale. The dashed vertical lines mark $T=L_0$.}
+	\label{fig:identifiability}
+\end{figure}}
 
 \section{Quantile-Based Objective Function under Noise-Free Conditions}
 \label{sec:noise-free}
@@ -1829,7 +1907,6 @@ results also show that the admissible candidate set may be empty at
 some horizons and that the operationally selected interval need not
 contain the retrospectively observed peak.
 
-{\color{blue}
 We also compared the estimator with the Gaussian-fit method of \citet{Bar20}
 on the same three series. Their criterion is the case \(\tau=1/2\) of our
 quantile loss, without our constraints on the location and spread, and the final
@@ -1841,7 +1918,7 @@ the available horizons in China, France, and Germany, against 0\%, 0\%, and
 50\% for the dispersion band of the Gaussian fit. These comparisons are
 descriptive and rest on three series, and, as noted above, the windows exist
 only once the estimate has passed the peak, so early warning rests on the point
-estimate.}
+estimate.
 
 Several limitations suggest directions for further research. The
 analysis is based on a Gaussian-shaped peak and a specified
@@ -1855,6 +1932,111 @@ coverage, and the possibility that no interval is selected, are
 important topics for future work.
 
 \appendix
+{\color{blue}
+\section{Proof of Proposition~\ref{prop:identifiability}}
+\label{app:identifiability}
+
+Throughout, $T\ge3$ and the observation times $1,\dots,T$ are distinct.
+
+\paragraph{Item (i): injectivity.}
+For $\theta\in(0,\infty)^3$,
+\[
+\log g(t;\theta)=b_0+b_1t+b_2t^2,\qquad
+b_2=-\frac1{S^2},\quad b_1=\frac{2L}{S^2},\quad
+b_0=\log A-\frac{L^2}{S^2}.
+\]
+Since $b_2<0$, the map $\theta\mapsto(b_0,b_1,b_2)$ is a bijection from
+$(0,\infty)^3$ onto $\mathbb R\times\mathbb R\times(-\infty,0)$, with inverse
+\[
+S=(-b_2)^{-1/2},\qquad L=-\frac{b_1}{2b_2},\qquad
+A=\exp\Bigl(b_0-\frac{b_1^2}{4b_2}\Bigr).
+\]
+If $G_T(\theta)=G_T(\theta')$, the two quadratic polynomials coincide at
+$T\ge3$ distinct points, hence they are equal, and $\theta=\theta'$.
+
+\paragraph{Item (ii): full rank and monotonicity.}
+The partial derivatives of $g$ are
+\[
+\frac{\partial g}{\partial A}=\frac{g}{A},\qquad
+\frac{\partial g}{\partial L}=g\,\frac{2(t-L)}{S^2},\qquad
+\frac{\partial g}{\partial S}=g\,\frac{2(t-L)^2}{S^3},
+\]
+so that
+\[
+J_T(\theta)=\operatorname{diag}\bigl(g(t;\theta)\bigr)_{t=1}^{T}\;V_T(L)\;
+D(\theta),
+\]
+where $V_T(L)$ has rows $\bigl(1,\,t-L,\,(t-L)^2\bigr)$ and
+$D(\theta)=\operatorname{diag}(1/A,\,2/S^2,\,2/S^3)$. The matrix $V_T(L)$ is a
+Vandermonde matrix in the distinct nodes $t-L$, hence of rank~$3$ for
+$T\ge3$; the diagonal factors are invertible because $g>0$. Thus $J_T(\theta)$
+has full column rank. Moreover, for fixed $\theta$,
+\[
+J_{T+1}(\theta)^\top J_{T+1}(\theta)=J_T(\theta)^\top J_T(\theta)
++\nabla_\theta g(T+1;\theta)\,\nabla_\theta g(T+1;\theta)^\top ,
+\]
+and the added matrix is positive semidefinite. By the variational
+characterization of the smallest eigenvalue,
+$\lambda_{\min}(J_{T+1}^\top J_{T+1})\ge\lambda_{\min}(J_T^\top J_T)$, that is,
+$\sigma_{\min}(J_{T+1})\ge\sigma_{\min}(J_T)$.
+
+\paragraph{Item (iii): bound on the fitted signal.}
+Since $\rho_\tau(u)=\tau u$ for $u\ge0$ and $\rho_\tau(u)=(1-\tau)|u|$ for
+$u<0$,
+\[
+c_\tau|u|\le\rho_\tau(u)\le(1-c_\tau)|u|,\qquad c_\tau=\min(\tau,1-\tau).
+\]
+As $\theta_0\in\Theta$ and $\widehat\theta_T$ minimizes $Q_T$ over $\Theta$,
+\[
+c_\tau\|I_T-G_T(\widehat\theta_T)\|_1
+\le T\,Q_T(\widehat\theta_T)\le T\,Q_T(\theta_0)
+\le(1-c_\tau)\|e_T\|_1 ,
+\]
+so $\|I_T-G_T(\widehat\theta_T)\|_1\le\frac{1-c_\tau}{c_\tau}\|e_T\|_1$. The
+triangle inequality gives
+\[
+\|G_T(\widehat\theta_T)-G_T(\theta_0)\|_1\le
+\|G_T(\widehat\theta_T)-I_T\|_1+\|e_T\|_1\le\frac{\|e_T\|_1}{c_\tau}.
+\]
+
+\paragraph{Item (iv): bound on the parameters.}
+Write $\sigma=\sigma_{\min}(J_T(\theta_0))>0$ and $\delta=\widehat\theta_T-\theta_0$.
+\emph{(a) Local linearization.} The map $G_T$ is differentiable at
+$\theta_0$, an interior point of $(0,\infty)^3$. Hence there is $r_T>0$ such
+that the closed ball $\bar B(\theta_0,r_T)$ lies in $(0,\infty)^3$ and
+\[
+\|G_T(\theta)-G_T(\theta_0)-J_T(\theta_0)(\theta-\theta_0)\|_2\le
+\tfrac{\sigma}{2}\|\theta-\theta_0\|_2\qquad(\|\theta-\theta_0\|_2\le r_T).
+\]
+Consequently, for such $\theta$,
+\[
+\|G_T(\theta)-G_T(\theta_0)\|_2\ge\sigma\|\theta-\theta_0\|_2-\tfrac{\sigma}{2}\|\theta-\theta_0\|_2
+=\tfrac{\sigma}{2}\|\theta-\theta_0\|_2 .
+\]
+\emph{(b) A uniform separation.} The set
+$K=\{\theta\in\Theta:\|\theta-\theta_0\|_2\ge r_T\}$ is compact, and
+$\theta\mapsto\|G_T(\theta)-G_T(\theta_0)\|_1$ is continuous and, by item~(i),
+strictly positive on $K$. Hence $m_T=\min_K\|G_T(\theta)-G_T(\theta_0)\|_1>0$
+(if $K$ is empty, set $m_T=+\infty$).
+\emph{(c) Conclusion.} Let $\eta_T=c_\tau m_T$ and suppose $\|e_T\|_1<\eta_T$.
+By item~(iii), $\|G_T(\widehat\theta_T)-G_T(\theta_0)\|_1<m_T$, so
+$\widehat\theta_T\notin K$, that is, $\|\delta\|_2<r_T$. By (a) and (iii),
+\[
+\tfrac{\sigma}{2}\|\delta\|_2\le\|G_T(\widehat\theta_T)-G_T(\theta_0)\|_2
+\le\|G_T(\widehat\theta_T)-G_T(\theta_0)\|_1\le\frac{\|e_T\|_1}{c_\tau},
+\]
+which is the announced inequality. Finally,
+$|\widehat L_T-L_0|\le\|\delta\|_2$ since $\widehat L_T-L_0$ is one coordinate
+of $\delta$. \hfill$\square$
+
+\paragraph{Remarks.}
+(1) Item~(iii) holds with no condition on the noise; the smallness condition
+is used only to pass from the fitted signal to the parameters.
+(2) If $\widehat\theta_T$ minimizes $Q_T$ over a finite set containing
+$\theta_0$ (a grid), the proof of~(iii) and, with $\Theta$ replaced by the
+finite set, of~(iv) is unchanged.
+(3) The constant $\eta_T$ is not explicit and not uniform in $T$; the bound
+is deterministic and should not be read as a rate of convergence.}
 
 \section{Trajectory Tables}
 \label{app:trajectories}
