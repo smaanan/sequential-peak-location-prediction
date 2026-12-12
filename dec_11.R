@@ -366,13 +366,20 @@ cat(
 # 13-15. Three-panel figure: EPS output
 #-----------------------------------------------------------
 
-postscript(
-  file = "sequential_quantile_illustration.eps",
+# postscript(
+#   file = "sequential_quantile_illustration.eps",
+#   width = 12,
+#   height = 4.5,
+#   horizontal = FALSE,
+#   onefile = FALSE,
+#   paper = "special",
+#   family = "Helvetica"
+# )
+
+pdf(
+  file = "sequential_quantile_illustration.pdf",
   width = 12,
   height = 4.5,
-  horizontal = FALSE,
-  onefile = FALSE,
-  paper = "special",
   family = "Helvetica"
 )
 
